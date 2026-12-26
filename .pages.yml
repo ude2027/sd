@@ -196,6 +196,58 @@ content:
         label: التوضيح
         type: text
 
+  - name: communications
+    label: نصوص الاقتراحات والشكايات والتواصل
+    type: file
+    path: data/communications.json
+    format: json
+    fields:
+      - name: suggestions
+        label: صفحة الاقتراحات
+        type: object
+        fields:
+          - name: title
+            label: العنوان
+            type: string
+          - name: intro
+            label: المقدمة
+            type: text
+          - name: button
+            label: نص الزر
+            type: string
+      - name: complaints
+        label: صفحة الشكايات
+        type: object
+        fields:
+          - name: title
+            label: العنوان
+            type: string
+          - name: intro
+            label: المقدمة
+            type: text
+          - name: button
+            label: نص الزر
+            type: string
+      - name: contact
+        label: صفحة اتصل بنا
+        type: object
+        fields:
+          - name: title
+            label: العنوان
+            type: string
+          - name: intro
+            label: المقدمة
+            type: text
+          - name: button
+            label: نص الزر
+            type: string
+      - name: formNotice
+        label: تنبيه النماذج
+        type: text
+      - name: privacyNote
+        label: تنبيه الخصوصية
+        type: text
+
   - name: home
     label: الصفحة الرئيسية (HTML)
     type: file
