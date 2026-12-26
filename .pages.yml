@@ -1,0 +1,108 @@
+media:
+  input: assets
+  output: /assets
+
+content:
+  - name: home
+    label: الصفحة الرئيسية
+    type: file
+    path: index.html
+    format: code
+    options:
+      language: html
+  - name: about
+    label: من نحن
+    type: file
+    path: about.html
+    format: code
+    options:
+      language: html
+  - name: members
+    label: الأعضاء
+    type: file
+    path: members.html
+    format: code
+    options:
+      language: html
+  - name: news
+    label: الأخبار
+    type: file
+    path: news.html
+    format: code
+    options:
+      language: html
+  - name: projects
+    label: المشاريع
+    type: file
+    path: projects.html
+    format: code
+    options:
+      language: html
+  - name: suggestions
+    label: الاقتراحات
+    type: file
+    path: suggestions.html
+    format: code
+    options:
+      language: html
+  - name: complaints
+    label: الشكايات
+    type: file
+    path: complaints.html
+    format: code
+    options:
+      language: html
+  - name: absences
+    label: غياب الأساتذة
+    type: file
+    path: absences.html
+    format: code
+    options:
+      language: html
+  - name: events
+    label: المواعيد والأنشطة
+    type: file
+    path: events.html
+    format: code
+    options:
+      language: html
+  - name: statistics
+    label: الإحصائيات
+    type: file
+    path: statistics.html
+    format: code
+    options:
+      language: html
+  - name: contact
+    label: اتصل بنا
+    type: file
+    path: contact.html
+    format: code
+    options:
+      language: html
+  - name: administration
+    label: صفحة الإدارة
+    type: file
+    path: admin.html
+    format: code
+    options:
+      language: html
+  - name: styles
+    label: تنسيق الموقع
+    type: file
+    path: style.css
+    format: code
+    options:
+      language: css
+  - name: scripts
+    label: وظائف الموقع
+    type: file
+    path: script.js
+    format: code
+    options:
+      language: javascript
+
+settings:
+  commit:
+    templates:
+      update: 'تحديث محتوى الموقع: {path}'
