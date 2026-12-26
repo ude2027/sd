@@ -184,5 +184,19 @@
 </footer>
 
 <script src="script.js"></script>
+<script>
+(async()=>{try{
+const d=await (await fetch('data/site.json')).json();
+const title=document.querySelector('.hero-copy h1'),copy=document.querySelector('.hero-copy p'),kicker=document.querySelector('.hero-copy .kicker'),btn=document.querySelector('.hero-copy .btn'),img=document.querySelector('.hero img');
+if(title)title.textContent=d.heroTitle||title.textContent;
+if(copy)copy.textContent=d.heroText||copy.textContent;
+if(kicker)kicker.textContent=d.heroKicker||kicker.textContent;
+if(btn)btn.textContent=(d.heroButton||btn.textContent.replace(' ←',''))+' ←';
+if(img&&d.heroImage)img.src=d.heroImage;
+const intro=document.querySelector('.section-title h2'),introText=document.querySelector('.section-title p');
+if(intro)intro.textContent=d.homeTitle||intro.textContent;
+if(introText)introText.textContent=d.homeIntro||introText.textContent;
+}catch(e){console.error('CMS settings load failed',e);}})();
+</script>
 </body>
 </html>
