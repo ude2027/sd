@@ -3,3 +3,60 @@
 @media(max-width:1000px){.nav nav{gap:8px}.nav nav a{font-size:10px}.brand b{font-size:11px}}
 @media(max-width:760px){.nav{min-height:70px}.hamb{display:block}.nav nav{display:none;position:absolute;top:70px;right:0;left:0;background:var(--navy);padding:15px 20px 22px;box-shadow:0 12px 20px #00152d30}.nav nav.open{display:grid;grid-template-columns:repeat(2,1fr)}.nav nav a{font-size:12px}.hero{height:540px}.hero>img{object-position:58% center}.hero-overlay{background:linear-gradient(90deg,#041d3a99,#041d3a25)}.hero-copy{justify-content:flex-end;padding-bottom:65px}.hero-copy>*{max-width:100%}.hero h1{font-size:42px}.cards{grid-template-columns:repeat(2,1fr)}.band-inner{align-items:flex-start;flex-direction:column}.foot{flex-direction:column}.foot>div:last-child{text-align:right}}
 @media(max-width:500px){.cards{grid-template-columns:1fr}.intro h1{font-size:30px}.content{padding-top:38px;padding-bottom:48px}.formbox{padding:18px}.hero{height:500px}.hero h1{font-size:36px}.brand b{font-size:10px}.brand small{font-size:9px}}
+
+
+/* UDE 2080 — futuristic visual identity */
+:root{
+ --navy:#071326;--blue:#00d9ff;--yellow:#b7ff4a;--ink:#eaf5ff;
+ --muted:#a5b6cc;--light:#0a1830;--line:#203956;
+ --neon:#00e5ff;--violet:#9b7bff;--surface:#0d203b;
+}
+html{background:#071326}
+body{color:var(--ink);background:
+ radial-gradient(ellipse at 12% 8%,#123e6555,transparent 35%),
+ radial-gradient(ellipse at 88% 28%,#462b7650,transparent 32%),
+ #071326}
+.top{background:#071326eF;border-bottom:1px solid #00d9ff55;box-shadow:0 8px 35px #00cfff18;backdrop-filter:blur(18px)}
+.logo{border:1px solid var(--neon);color:var(--neon);border-radius:14px;box-shadow:0 0 18px #00d9ff45,inset 0 0 14px #00d9ff20}
+.nav nav a{color:#c8d9ef;transition:.25s}
+.nav nav a:hover,.nav nav a.active{color:var(--neon);border-color:var(--neon);text-shadow:0 0 12px #00d9ff90}
+.hero{background:#08162d}
+.hero>img{filter:saturate(.85) contrast(1.08)}
+.hero-overlay{background:linear-gradient(90deg,#061329ed 0%,#071a35b8 48%,#071a3530 100%),linear-gradient(0deg,#07132688,transparent 60%)}
+.hero .kicker,.kicker{color:var(--neon);letter-spacing:.04em}
+.hero h1{color:#f4fbff;text-shadow:0 0 26px #00d9ff30}
+.btn{background:linear-gradient(110deg,#007eaa,#6652d8);border:1px solid #65eaff70;border-radius:12px;box-shadow:0 0 22px #00d9ff22;color:white}
+.btn:hover{background:linear-gradient(110deg,#00a9c8,#7962fa);box-shadow:0 0 26px #00d9ff55}
+.btn.yellow{background:linear-gradient(110deg,#c0ff58,#00cbb5);color:#071326;border:0}
+.content{position:relative}
+.section-title h2,.intro h1{color:#f2f8ff}
+.section-title p,.intro p{color:#afc1d8}
+.cards{gap:20px}
+.card,.formbox{background:linear-gradient(145deg,#102643ed,#0a1b32f5);border:1px solid #2b4b6b;border-radius:18px;box-shadow:0 14px 40px #0005,inset 0 1px #ffffff0a;transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-7px);border-color:#00d9ff;box-shadow:0 18px 42px #00d9ff1c,0 0 0 1px #00d9ff20}
+.card h3{color:#f0f8ff}
+.card p{color:#aebfd4}
+.mini{width:48px;height:48px;border:1px solid #00d9ff66;border-radius:15px;background:linear-gradient(145deg,#123f5c,#27204f);color:#6cf2ff;display:grid;place-items:center;font-size:23px;box-shadow:0 0 20px #00d9ff22}
+.more,.wa-link{color:#58eaff}
+.intro{background:linear-gradient(120deg,#0c2442,#161b3c);border-bottom:1px solid #00d9ff45}
+.band{background:linear-gradient(110deg,#102d50,#241d4c);border-top:1px solid #00d9ff44;border-bottom:1px solid #9b7bff44}
+.band p{color:#c1d2e8}
+.formbox{max-width:760px}
+.notice{background:#142f49;border:1px solid #4b9ab4;color:#d9f8ff}
+.whatsapp-form input,.whatsapp-form textarea,.whatsapp-form select{background:#07182c;color:#f3f8ff;border:1px solid #34516e;border-radius:11px}
+.whatsapp-form input:focus,.whatsapp-form textarea:focus,.whatsapp-form select:focus{border-color:var(--neon);box-shadow:0 0 0 3px #00d9ff20;outline:0}
+.whatsapp-form label{color:#dcecff}
+.hint{color:#9fb2c9}
+footer{background:#040c19;border-top:1px solid #00d9ff50}
+.foot{color:#eff8ff}
+.copy{color:#8298b4;border-color:#ffffff18}
+.admin-card{background:linear-gradient(145deg,#102643,#0a1b32);border:1px solid #2b4b6b;color:#eaf5ff}
+.admin-card p{color:#afc1d8}
+.admin-hero{background:linear-gradient(120deg,#063e59,#38275f);border:1px solid #00d9ff66;box-shadow:0 15px 40px #00d9ff18}
+.admin-note{background:#172b3e;color:#e6f5ff;border-right-color:#b7ff4a}
+.admin-secondary{border-color:#52718f;color:#e6f5ff}
+@media(max-width:760px){
+ .nav nav{background:#08172c;border:1px solid #00d9ff44;border-radius:0 0 16px 16px}
+ .hero-overlay{background:linear-gradient(0deg,#061329f2 0%,#071a35a8 60%,#071a3540 100%)}
+ .hero-copy{padding-bottom:48px}
+}
