@@ -92,6 +92,110 @@ content:
         label: التفاصيل
         type: text
 
+  - name: site_settings
+    label: إعدادات الموقع والواجهة الرئيسية
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: schoolName
+        label: اسم المؤسسة
+        type: string
+      - name: schoolNameFr
+        label: اسم المؤسسة بالفرنسية
+        type: string
+      - name: heroKicker
+        label: الشارة أعلى الواجهة
+        type: string
+      - name: heroTitle
+        label: عنوان الواجهة الرئيسية
+        type: string
+      - name: heroText
+        label: نص الواجهة الرئيسية
+        type: text
+      - name: heroButton
+        label: نص زر الواجهة
+        type: string
+      - name: heroImage
+        label: صورة الواجهة
+        type: image
+      - name: homeTitle
+        label: عنوان تقديم المجلس
+        type: string
+      - name: homeIntro
+        label: نص تقديم المجلس
+        type: rich-text
+      - name: whatsappNumber
+        label: رقم واتساب
+        type: string
+      - name: footerText
+        label: نص التذييل
+        type: string
+
+  - name: about_content
+    label: صفحة من نحن
+    type: file
+    path: data/about.json
+    format: json
+    fields:
+      - name: title
+        label: العنوان
+        type: string
+      - name: intro
+        label: المقدمة
+        type: rich-text
+      - name: sections
+        label: الرسالة والرؤية والأهداف
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: عنوان الفقرة
+            type: string
+          - name: text
+            label: النص
+            type: rich-text
+
+  - name: absences_content
+    label: إعلانات غياب الأساتذة
+    type: file
+    path: data/absences.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: العنوان
+        type: string
+      - name: text
+        label: نص الإعلان
+        type: text
+      - name: date
+        label: التاريخ
+        type: date
+      - name: teacher
+        label: الأستاذ (بعد التأكد الرسمي)
+        type: string
+      - name: class
+        label: القسم
+        type: string
+
+  - name: statistics_content
+    label: إحصائيات المجلس
+    type: file
+    path: data/statistics.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: المؤشر
+        type: string
+      - name: value
+        label: الرقم
+        type: string
+      - name: description
+        label: التوضيح
+        type: text
+
   - name: home
     label: الصفحة الرئيسية (HTML)
     type: file
