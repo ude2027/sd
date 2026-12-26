@@ -248,56 +248,6 @@ content:
         label: تنبيه الخصوصية
         type: text
 
-  - name: home
-    label: الصفحة الرئيسية (HTML)
-    type: file
-    path: index.html
-    format: code
-    options:
-      language: html
-  - name: about
-    label: من نحن (HTML)
-    type: file
-    path: about.html
-    format: code
-    options:
-      language: html
-  - name: suggestions
-    label: الاقتراحات (HTML)
-    type: file
-    path: suggestions.html
-    format: code
-    options:
-      language: html
-  - name: complaints
-    label: الشكايات (HTML)
-    type: file
-    path: complaints.html
-    format: code
-    options:
-      language: html
-  - name: absences
-    label: غياب الأساتذة (HTML)
-    type: file
-    path: absences.html
-    format: code
-    options:
-      language: html
-  - name: statistics
-    label: الإحصائيات (HTML)
-    type: file
-    path: statistics.html
-    format: code
-    options:
-      language: html
-  - name: contact
-    label: اتصل بنا (HTML)
-    type: file
-    path: contact.html
-    format: code
-    options:
-      language: html
-
 settings:
   content:
     merge: true
