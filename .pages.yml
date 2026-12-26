@@ -3,106 +3,148 @@ media:
   output: /assets
 
 content:
+  - name: members
+    label: الأعضاء
+    type: file
+    path: data/members.json
+    format: json
+    list: true
+    fields:
+      - name: role
+        label: المهمة
+        type: string
+        required: true
+      - name: name
+        label: الاسم
+        type: string
+      - name: photo
+        label: الصورة
+        type: image
+      - name: bio
+        label: نبذة
+        type: text
+
+  - name: news
+    label: الأخبار والإعلانات
+    type: file
+    path: data/news.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: عنوان الخبر
+        type: string
+        required: true
+      - name: date
+        label: التاريخ
+        type: date
+      - name: image
+        label: صورة الخبر
+        type: image
+      - name: body
+        label: تفاصيل الخبر
+        type: rich-text
+
+  - name: projects
+    label: المشاريع والمبادرات
+    type: file
+    path: data/projects.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: اسم المشروع
+        type: string
+        required: true
+      - name: description
+        label: وصف المشروع
+        type: rich-text
+      - name: image
+        label: صورة المشروع
+        type: image
+      - name: status
+        label: الحالة
+        type: select
+        options:
+          values:
+            - مقترح
+            - قيد الإنجاز
+            - مكتمل
+
+  - name: events
+    label: الأنشطة والمواعيد
+    type: file
+    path: data/events.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: عنوان النشاط
+        type: string
+        required: true
+      - name: date
+        label: التاريخ
+        type: date
+      - name: place
+        label: المكان
+        type: string
+      - name: description
+        label: التفاصيل
+        type: text
+
   - name: home
-    label: الصفحة الرئيسية
+    label: الصفحة الرئيسية (HTML)
     type: file
     path: index.html
     format: code
     options:
       language: html
   - name: about
-    label: من نحن
+    label: من نحن (HTML)
     type: file
     path: about.html
     format: code
     options:
       language: html
-  - name: members
-    label: الأعضاء
-    type: file
-    path: members.html
-    format: code
-    options:
-      language: html
-  - name: news
-    label: الأخبار
-    type: file
-    path: news.html
-    format: code
-    options:
-      language: html
-  - name: projects
-    label: المشاريع
-    type: file
-    path: projects.html
-    format: code
-    options:
-      language: html
   - name: suggestions
-    label: الاقتراحات
+    label: الاقتراحات (HTML)
     type: file
     path: suggestions.html
     format: code
     options:
       language: html
   - name: complaints
-    label: الشكايات
+    label: الشكايات (HTML)
     type: file
     path: complaints.html
     format: code
     options:
       language: html
   - name: absences
-    label: غياب الأساتذة
+    label: غياب الأساتذة (HTML)
     type: file
     path: absences.html
     format: code
     options:
       language: html
-  - name: events
-    label: المواعيد والأنشطة
-    type: file
-    path: events.html
-    format: code
-    options:
-      language: html
   - name: statistics
-    label: الإحصائيات
+    label: الإحصائيات (HTML)
     type: file
     path: statistics.html
     format: code
     options:
       language: html
   - name: contact
-    label: اتصل بنا
+    label: اتصل بنا (HTML)
     type: file
     path: contact.html
     format: code
     options:
       language: html
-  - name: administration
-    label: صفحة الإدارة
-    type: file
-    path: admin.html
-    format: code
-    options:
-      language: html
-  - name: styles
-    label: تنسيق الموقع
-    type: file
-    path: style.css
-    format: code
-    options:
-      language: css
-  - name: scripts
-    label: وظائف الموقع
-    type: file
-    path: script.js
-    format: code
-    options:
-      language: javascript
 
 settings:
+  content:
+    merge: true
   commit:
     templates:
-      update: 'تحديث محتوى الموقع: {path}'
+      update: 'تحديث محتوى UDE: {path}'
