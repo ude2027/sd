@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>إدارة إشعارات UDE</title>
+  <style>
+    :root{--navy:#062957;--blue:#07569a;--yellow:#ffc928;--ink:#17233a;--muted:#64748b;--line:#e5eaf2;--bg:#f4f5fc}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Arial,"Tahoma",sans-serif;line-height:1.8}
+    .top{background:var(--navy);color:#fff;padding:22px 16px;box-shadow:0 5px 22px #00152d25}
+    .top-inner{width:min(760px,100%);margin:auto;display:flex;align-items:center;gap:13px}
+    .logo{width:48px;height:48px;border:2px solid var(--yellow);border-radius:50%;display:grid;place-items:center;color:var(--yellow);font-weight:900;flex:none}
+    h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:#d5e0ef;font-size:12px}
+    main{width:min(760px,calc(100% - 28px));margin:34px auto}
+    .card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(20px,4vw,32px);box-shadow:0 14px 40px #06295712}
+    .intro{color:var(--muted);font-size:14px;margin:0 0 22px}
+    label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+    input,textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:12px 13px;font:15px Arial,"Tahoma",sans-serif;outline-color:var(--blue);background:#fff}
+    textarea{min-height:135px;resize:vertical}
+    .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+    .notice{background:#fff8df;border:1px solid #f4e6a9;color:#6d5200;border-radius:10px;padding:12px 14px;font-size:12px;margin:18px 0}
+    button{border:0;border-radius:10px;padding:13px 20px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer;width:100%;margin-top:20px}
+    button:hover{background:var(--blue)}button:disabled{opacity:.6;cursor:wait}
+    .result{display:none;margin-top:18px;padding:14px;border-radius:10px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .result.ok{display:block;background:#eaf8ef;color:#14532d;border:1px solid #b8e3c5}
+    .result.err{display:block;background:#fff0f0;color:#991b1b;border:1px solid #f3c3c3}
+    footer{text-align:center;color:#718096;font-size:11px;padding:14px}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="logo">UDE</div>
+      <div>
+        <h1>إدارة إشعارات مجلس التلاميذ</h1>
+        <p>الثانوية التأهيلية سيدي داود</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <p class="intro">من هنا تقدر تكتب إعلان وترسلو لجميع الأجهزة اللي فعّلت إشعارات UDE.</p>
+
+      <form id="sendForm">
+        <label for="secret">كلمة سر الإدارة (ADMIN_SECRET)</label>
+        <input id="secret" type="password" autocomplete="off" required placeholder="دخل كلمة سر الإدارة" />
+        <p class="hint">السر كيتستعمل غير وقت الإرسال، وما كيتحفظش فالموقع.</p>
+
+        <label for="title">عنوان الإشعار</label>
+        <input id="title" type="text" maxlength="100" required value="إعلان جديد من UDE" placeholder="مثلاً: اجتماع مجلس التلاميذ" />
+
+        <label for="message">محتوى الرسالة</label>
+        <textarea id="message" maxlength="1000" required placeholder="كتب الرسالة اللي بغيتي توصل للتلاميذ..."></textarea>
+
+        <div class="notice">تنبيه: زر الإرسال كيوصل الرسالة لجميع الأجهزة المسجلة. تأكد من العنوان والمحتوى قبل التأكيد.</div>
+        <button id="sendButton" type="submit">إرسال الإشعار للجميع</button>
+      </form>
+
+      <div id="result" class="result" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>UDE — إدارة الإشعارات</footer>
+
+  <script>
+    const form = document.getElementById('sendForm');
+    const button = document.getElementById('sendButton');
+    const resultBox = document.getElementById('result');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const secretInput = document.getElementById('secret');
+      const secret = secretInput.value;
+      const title = document.getElementById('title').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!secret || !title || !message) return;
+      if (!window.confirm('واش متأكد بغيتي تصيفط هاد الإشعار لجميع الأجهزة المسجلة؟')) return;
+
+      button.disabled = true;
+      button.textContent = 'جاري الإرسال...';
+      resultBox.className = 'result';
+      resultBox.textContent = '';
+
+      try {
+        const response = await fetch('https://5ude-notifications.ude2027.workers.dev/send', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${secret}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ title, message })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || `فشل الإرسال (HTTP ${response.status})`);
+        }
+
+        resultBox.className = 'result ok';
+        resultBox.textContent = `تم إرسال الطلب بنجاح.\nالأجهزة المسجلة: ${data.total}\nتم الإرسال إلى: ${data.sent}\nفشل الإرسال: ${data.failed}`;
+        secretInput.value = '';
+      } catch (error) {
+        resultBox.className = 'result err';
+        resultBox.textContent = `ما قدرناش نكملو الإرسال: ${error.message}\nتأكد من كلمة السر والاتصال، وجرب مرة أخرى.`;
+      } finally {
+        button.disabled = false;
+        button.textContent = 'إرسال الإشعار للجميع';
+      }
+    });
+  </script>
+</body>
+</html>
