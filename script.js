@@ -17,7 +17,6 @@ document.querySelectorAll('.whatsapp-form').forEach(form=>form.addEventListener(
   window.open(url,'_blank','noopener,noreferrer');
 }));
 
-
 /* Consistent luminous icon system for every page */
 (()=>{
  const icons=[
@@ -34,5 +33,80 @@ document.querySelectorAll('.whatsapp-form').forEach(form=>form.addEventListener(
   const match=icons.find(([key])=>label.includes(key));
   mini.textContent=match?match[1]:'✧';
   mini.setAttribute('aria-hidden','true');
+ });
+})();
+
+/* UDE Web Push — permission is requested only after the pupil clicks. */
+(()=>{
+ const API='https://5ude-notifications.ude2027.workers.dev';
+ const VAPID='BLzWx95bpoEdiXpvbpos2eCBZKi2zl63PPHLaXo8scWeQrtorZ839AdBpLb1u56Kq-8n6ldYtkRGjqIgrAvrf9s';
+ const firebaseConfig={
+  apiKey:'AIzaSyBbcwU3rqd-1aNa488q5C1FU0vRlse4MNk',
+  authDomain:'ude-notifications.firebaseapp.com',
+  projectId:'ude-notifications',
+  storageBucket:'ude-notifications.firebasestorage.app',
+  messagingSenderId:'1046929009298',
+  appId:'1:1046929009298:web:10a9f023fae07e7615544',
+  measurementId:'G-TB5863H07T'
+ };
+
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent='🔔 تفعيل الإشعارات';
+ button.setAttribute('aria-label','تفعيل إشعارات UDE');
+ Object.assign(button.style,{
+  position:'fixed',bottom:'18px',left:'18px',zIndex:'9999',
+  border:'1px solid #00d9ff',borderRadius:'999px',
+  padding:'12px 17px',background:'#0b2440',color:'#fff',
+  font:'bold 13px Cairo,Arial,sans-serif',cursor:'pointer',
+  boxShadow:'0 5px 22px #00d9ff35'
+ });
+ document.body.appendChild(button);
+
+ const loadScript=(src)=>new Promise((resolve,reject)=>{
+  const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;
+  document.head.appendChild(s);
+ });
+
+ button.addEventListener('click',async()=>{
+  button.disabled=true;
+  const original=button.textContent;
+  button.textContent='جارٍ التفعيل...';
+  try{
+   if(!('serviceWorker' in navigator)||!('Notification' in window)){
+    throw new Error('المتصفح لا يدعم الإشعارات.');
+   }
+   const permission=await Notification.requestPermission();
+   if(permission!=='granted')throw new Error('لم يتم السماح بالإشعارات. فعّلها من إعدادات المتصفح.');
+
+   await loadScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
+   await loadScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
+
+   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+   const registration=await navigator.serviceWorker.register('/sd/firebase-messaging-sw.js',{scope:'/sd/'});
+   const messaging=firebase.messaging();
+   const token=await messaging.getToken({vapidKey:VAPID,serviceWorkerRegistration:registration});
+   if(!token)throw new Error('لم يتم إنشاء رمز الاشتراك.');
+
+   const result=await fetch(API+'/subscribe',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({token})
+   });
+   const data=await result.json();
+   if(!result.ok||!data.success)throw new Error(data.error||'تعذر حفظ الاشتراك.');
+
+   button.textContent='✓ الإشعارات مفعّلة';
+   button.style.background='#145c45';
+   messaging.onMessage(payload=>{
+    const title=payload.notification?.title||'UDE — إشعار جديد';
+    const body=payload.notification?.body||'لديك إعلان جديد.';
+    if(document.visibilityState==='visible')alert(title+'\\n'+body);
+   });
+  }catch(error){
+   alert(error.message||'وقع خطأ أثناء تفعيل الإشعارات.');
+   button.textContent=original;
+   button.disabled=false;
+  }
  });
 })();
