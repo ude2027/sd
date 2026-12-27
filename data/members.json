@@ -1,11 +1,10 @@
 [
   {
-    "role": "الرئيس"
+    "role": "الرئيس",
+    "name": "Ahmed Ait saadane"
   },
   {
-    "role": "نائب الرئيس"
-  },
-  {
-    "role": "رئيس اللجنة اجتماعيه "
+    "role": "نائب الرئيس",
+    "name": "Yassin zahiri"
   }
 ]
