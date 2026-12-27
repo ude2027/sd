@@ -82,7 +82,8 @@
       </div>
       <div id="adminPollList" style="margin-top:12px"></div>
     </section>
-\n  </main>
+
+  </main>
 
   <footer>UDE — إدارة الإشعارات</footer>
 
@@ -132,6 +133,112 @@
         button.textContent = 'إرسال الإشعار للجميع';
       }
     });
+  
+    // UDE Polls administration
+    const pollAPI = 'https://5ude-notifications.ude2027.workers.dev';
+    const pollForm = document.getElementById('pollCreateForm');
+    const pollCreateButton = document.getElementById('pollCreateButton');
+    const pollAdminResult = document.getElementById('pollAdminResult');
+    const adminPollList = document.getElementById('adminPollList');
+
+    async function loadAdminPolls() {
+      adminPollList.textContent = 'جاري تحميل التصويتات...';
+      try {
+        const response = await fetch(pollAPI + '/polls');
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.error || 'تعذر التحميل');
+        adminPollList.replaceChildren();
+        if (!data.polls.length) {
+          adminPollList.textContent = 'ما كاين حتى تصويت حالياً.';
+          return;
+        }
+        data.polls.forEach(poll => {
+          const item = document.createElement('div');
+          item.style.cssText = 'border:1px solid #e5eaf2;border-radius:10px;padding:12px;margin-top:10px';
+          const title = document.createElement('strong');
+          title.textContent = poll.question;
+          const info = document.createElement('p');
+          info.style.cssText = 'margin:5px 0;color:#64748b;font-size:12px';
+          info.textContent = (poll.isActive ? 'مفتوح' : 'مغلق') + ' — ' + poll.totalVotes + ' صوت';
+          item.append(title, info);
+          poll.options.forEach((option,index) => {
+            const line = document.createElement('p');
+            line.style.cssText = 'margin:3px 0;font-size:12px;color:#334155';
+            line.textContent = option + ': ' + poll.counts[index] + ' صوت';
+            item.append(line);
+          });
+          if (poll.isActive) {
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.textContent = 'إغلاق التصويت';
+            close.style.cssText = 'margin-top:8px;background:#9b2937;width:auto;padding:8px 12px';
+            close.addEventListener('click', async () => {
+              const secret = document.getElementById('pollSecret').value;
+              if (!secret) { alert('دخل ADMIN_SECRET أولاً.'); return; }
+              if (!confirm('واش متأكد بغيتي تسد هاد التصويت؟')) return;
+              close.disabled = true;
+              try {
+                const result = await fetch(pollAPI + '/poll/close', {
+                  method: 'POST',
+                  headers: {'Authorization': 'Bearer ' + secret, 'Content-Type': 'application/json'},
+                  body: JSON.stringify({pollId: poll.id})
+                });
+                const body = await result.json();
+                if (!result.ok || !body.success) throw new Error(body.error || 'تعذر إغلاق التصويت');
+                pollAdminResult.className = 'result ok';
+                pollAdminResult.textContent = 'تم إغلاق التصويت.';
+                await loadAdminPolls();
+              } catch (error) {
+                pollAdminResult.className = 'result err';
+                pollAdminResult.textContent = error.message;
+                close.disabled = false;
+              }
+            });
+            item.append(close);
+          }
+          adminPollList.append(item);
+        });
+      } catch (error) {
+        adminPollList.textContent = 'تعذر تحميل التصويتات: ' + error.message;
+      }
+    }
+
+    pollForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const secret = document.getElementById('pollSecret').value;
+      const question = document.getElementById('pollQuestion').value.trim();
+      const options = document.getElementById('pollOptions').value.split('\n').map(x => x.trim()).filter(Boolean);
+      if (options.length < 2 || options.length > 6) {
+        pollAdminResult.className = 'result err';
+        pollAdminResult.textContent = 'دخل بين جوج و6 اختيارات.';
+        return;
+      }
+      pollCreateButton.disabled = true;
+      pollCreateButton.textContent = 'جاري إنشاء التصويت...';
+      try {
+        const response = await fetch(pollAPI + '/poll/create', {
+          method: 'POST',
+          headers: {'Authorization': 'Bearer ' + secret, 'Content-Type': 'application/json'},
+          body: JSON.stringify({question, options})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.error || 'تعذر إنشاء التصويت');
+        pollAdminResult.className = 'result ok';
+        pollAdminResult.textContent = 'تم إنشاء التصويت بنجاح.';
+        document.getElementById('pollQuestion').value = '';
+        document.getElementById('pollOptions').value = '';
+        await loadAdminPolls();
+      } catch (error) {
+        pollAdminResult.className = 'result err';
+        pollAdminResult.textContent = 'فشل إنشاء التصويت: ' + error.message;
+      } finally {
+        pollCreateButton.disabled = false;
+        pollCreateButton.textContent = 'إنشاء التصويت';
+      }
+    });
+    document.getElementById('refreshPolls').addEventListener('click', loadAdminPolls);
+    loadAdminPolls();
+
   </script>
 </body>
 </html>
