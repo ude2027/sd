@@ -110,3 +110,15 @@ document.querySelectorAll('.whatsapp-form').forEach(form=>form.addEventListener(
   }
  });
 })();
+
+
+/* Add the student voting page to every shared navigation bar. */
+(()=>{
+ const nav=document.getElementById('nav');
+ if(!nav||nav.querySelector('a[href="polls.html"]'))return;
+ const link=document.createElement('a');
+ link.href='polls.html';
+ link.textContent='التصويت';
+ if(location.pathname.endsWith('/polls.html'))link.className='active';
+ nav.appendChild(link);
+})();
