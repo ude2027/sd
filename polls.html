@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="شارك في استطلاعات وتصويتات مجلس التلاميذ UDE.">
+  <title>تصويت التلاميذ | UDE سيدي داود</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .poll-wrap{max-width:900px;margin:0 auto}
+    .poll-card{background:linear-gradient(145deg,#0d203b,#0a1830);border:1px solid #234362;border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:0 12px 35px #00d9ff0d}
+    .poll-card h2{color:#eaf5ff;font-size:21px;margin:0 0 12px}
+    .poll-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#a5b6cc;font-size:12px;margin-bottom:16px}
+    .poll-status{border:1px solid #00d9ff70;color:#00d9ff;border-radius:30px;padding:2px 10px;font-size:11px}
+    .poll-status.closed{border-color:#a5b6cc70;color:#a5b6cc}
+    .poll-options{display:grid;gap:10px;margin:16px 0}
+    .poll-option{display:flex;gap:10px;align-items:center;border:1px solid #294462;border-radius:11px;padding:12px;color:#eaf5ff;cursor:pointer;background:#0a1830}
+    .poll-option:has(input:checked){border-color:#00d9ff;box-shadow:0 0 0 2px #00d9ff20}
+    .poll-option input{accent-color:#00d9ff;width:18px;height:18px}
+    .poll-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .poll-btn{border:0;border-radius:10px;padding:10px 18px;background:#00d9ff;color:#071326;font:700 13px Cairo,Arial;cursor:pointer}
+    .poll-btn:disabled{opacity:.55;cursor:not-allowed}
+    .poll-note{font-size:12px;color:#a5b6cc;margin:10px 0 0}
+    .poll-results{display:grid;gap:12px;margin-top:18px}
+    .poll-result-line{display:grid;grid-template-columns:1fr auto;gap:5px 12px;color:#dceeff;font-size:13px}
+    .poll-track{grid-column:1/-1;height:10px;background:#1a3451;border-radius:20px;overflow:hidden}
+    .poll-fill{height:100%;background:linear-gradient(90deg,#00d9ff,#9b7bff);border-radius:20px}
+    .poll-empty,.poll-error{background:#0d203b;border:1px solid #294462;color:#dceeff;padding:20px;border-radius:14px;text-align:center}
+    .poll-error{color:#ffc6c6;border-color:#8a3e4b}
+    @media(max-width:600px){.poll-card{padding:17px}.poll-card h2{font-size:18px}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="logo">UDE</span><span><b>الثانوية التأهيلية سيدي داود</b><small>Lycée Qualifiant Sidi Daoud</small></span></a>
+    <button class="hamb" id="hamb" aria-label="القائمة">☰</button>
+    <nav id="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="news.html">الأخبار</a>
+      <a href="projects.html">المشاريع</a>
+      <a href="polls.html" class="active">التصويت</a>
+      <a href="suggestions.html">الاقتراحات</a>
+      <a href="complaints.html">الشكايات</a>
+      <a href="absences.html">غياب الأساتذة</a>
+      <a href="events.html">المواعيد</a>
+      <a href="statistics.html">الإحصائيات</a>
+      <a href="contact.html">اتصل بنا</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <span class="kicker">UDE — صوت التلميذ مهم</span>
+      <h1>تصويت التلاميذ</h1>
+      <p>اختار التصويت المناسب وشارك برأيك. النتائج كتتحدّث من بعد تسجيل الأصوات.</p>
+    </div>
+  </section>
+  <section class="wrap content poll-wrap">
+    <div id="pollList"><div class="poll-empty">جاري تحميل التصويتات...</div></div>
+    <p class="poll-note">ملاحظة: التصويت كيعتمد على معرّف محفوظ فهاد المتصفح، ويمكن إعادة التصويت من متصفح أو جهاز آخر.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><b>UDE — Union des Élèves</b><p>معاً نصنع مستقبلاً أفضل.</p></div>
+    <div><b>تواصل معنا</b><p dir="ltr">+212 722 472 640</p><a class="wa-link" href="https://wa.me/212722472640" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+  </div>
+  <small class="copy">© <span id="year"></span> UDE — جميع الحقوق محفوظة</small>
+</footer>
+<script src="script.js"></script>
+<script>
+(()=>{
+ const API='https://5ude-notifications.ude2027.workers.dev';
+ const box=document.getElementById('pollList');
+ const key='ude_voting_browser_id_v1';
+ let voterId=localStorage.getItem(key);
+ if(!voterId){
+   voterId=(crypto.randomUUID?crypto.randomUUID():('ude-'+Date.now()+'-'+Math.random().toString(36).slice(2)));
+   localStorage.setItem(key,voterId);
+ }
+ const el=(tag,cls,text)=>{
+   const node=document.createElement(tag);
+   if(cls)node.className=cls;
+   if(text!==undefined)node.textContent=text;
+   return node;
+ };
+ const render=async()=>{
+   box.replaceChildren(el('div','poll-empty','جاري تحميل التصويتات...'));
+   try{
+     const response=await fetch(API+'/polls?voterId='+encodeURIComponent(voterId));
+     const data=await response.json();
+     if(!response.ok||!data.success)throw new Error(data.error||'تعذر تحميل التصويتات');
+     box.replaceChildren();
+     if(!data.polls||!data.polls.length){
+       box.append(el('div','poll-empty','ما كاين حتى تصويت دابا. رجع لينا قريباً!'));
+       return;
+     }
+     data.polls.forEach(poll=>{
+       const card=el('article','poll-card');
+       const heading=el('h2','',poll.question);
+       const meta=el('div','poll-meta');
+       const status=el('span','poll-status'+(poll.isActive?'':' closed'),poll.isActive?'مفتوح للتصويت':'انتهى التصويت');
+       meta.append(status,el('span','', 'عدد المشاركات: '+poll.totalVotes));
+       card.append(heading,meta);
+       const results=el('div','poll-results');
+       const options=Array.isArray(poll.options)?poll.options:[];
+       options.forEach((option,index)=>{
+         const count=Number(poll.counts&&poll.counts[index]||0);
+         const percent=poll.totalVotes?Math.round(count*100/poll.totalVotes):0;
+         const line=el('div','poll-result-line');
+         line.append(el('span','',option),el('strong','',count+' صوت ('+percent+'%)'));
+         const track=el('div','poll-track');
+         const fill=el('div','poll-fill');
+         fill.style.width=percent+'%';
+         track.append(fill);line.append(track);results.append(line);
+       });
+       if(poll.isActive&&poll.myVote===null){
+         const form=el('form','');
+         const choices=el('div','poll-options');
+         options.forEach((option,index)=>{
+           const label=el('label','poll-option');
+           const radio=document.createElement('input');
+           radio.type='radio';radio.name='option-'+poll.id;radio.value=String(index);radio.required=true;
+           label.append(radio,el('span','',option));choices.append(label);
+         });
+         const actions=el('div','poll-actions');
+         const submit=el('button','poll-btn','تأكيد التصويت');
+         submit.type='submit';actions.append(submit);
+         form.append(choices,actions);
+         form.addEventListener('submit',async event=>{
+           event.preventDefault();
+           const selected=form.querySelector('input[type="radio"]:checked');
+           if(!selected)return;
+           submit.disabled=true;submit.textContent='جارٍ تسجيل صوتك...';
+           try{
+             const voteResponse=await fetch(API+'/vote',{
+               method:'POST',headers:{'Content-Type':'application/json'},
+               body:JSON.stringify({pollId:poll.id,optionIndex:Number(selected.value),voterId})
+             });
+             const voteData=await voteResponse.json();
+             if(!voteResponse.ok||!voteData.success)throw new Error(voteData.error||'تعذر تسجيل التصويت');
+             await render();
+           }catch(error){
+             alert(error.message);
+             submit.disabled=false;submit.textContent='تأكيد التصويت';
+           }
+         });
+         card.append(form,results);
+       }else{
+         const message=poll.myVote!==null?'شكراً! صوتك مسجّل فهاد التصويت.':(poll.isActive?'اختار جوابك باش تصوّت.':'النتائج النهائية للتصويت.');
+         card.append(el('p','poll-note',message),results);
+       }
+       box.append(card);
+     });
+   }catch(error){
+     box.replaceChildren(el('div','poll-error','وقع مشكل فتحميل التصويتات: '+error.message));
+   }
+ };
+ render();
+})();
+</script>
+</body>
+</html>
