@@ -84,7 +84,7 @@ async function readJson(request) {
 
 async function listPolls(env, voterId = null) {
   const pollResult = await env.DB.prepare(
-    "SELECT id, question, options_json, is_active, created_at FROM polls ORDER BY id DESC"
+    "SELECT id, question, options_json, is_active, created_at FROM polls WHERE is_hidden = 0 ORDER BY id DESC"
   ).all();
   const voteResult = await env.DB.prepare(
     "SELECT poll_id, option_index, COUNT(*) AS total FROM poll_votes GROUP BY poll_id, option_index"
@@ -269,6 +269,22 @@ export default {
         }
 
         return response({ success: true });
+      }
+
+      if (request.method === "POST" && url.pathname === "/poll/hide") {
+        if (!isAdmin(request, env)) return response({ error: "Unauthorized" }, 401);
+        const body = await readJson(request);
+        const pollId = Number(body.pollId);
+        if (!Number.isInteger(pollId) || pollId < 1) {
+          return response({ error: "رقم التصويت غير صالح." }, 400);
+        }
+        const result = await env.DB.prepare(
+          "UPDATE polls SET is_hidden = 1 WHERE id = ? AND is_hidden = 0"
+        ).bind(pollId).run();
+        if (result.meta?.changes === 0) {
+          return response({ error: "التصويت غير موجود أو مخفي من قبل." }, 404);
+        }
+        return response({ success: true, message: "تم إخفاء التصويت مع الاحتفاظ بالأصوات." });
       }
 
       if (request.method === "POST" && url.pathname === "/poll/close") {
