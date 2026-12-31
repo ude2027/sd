@@ -6,41 +6,25 @@
   <meta name="robots" content="noindex,nofollow">
   <title>إدارة إشعارات UDE</title>
   <style>
-    :root{--navy:#062957;--blue:#07569a;--yellow:#ffc928;--ink:#17233a;--muted:#64748b;--line:#e5eaf2;--bg:#f4f5fc}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Arial,"Tahoma",sans-serif;line-height:1.8}
-    .top{background:var(--navy);color:#fff;padding:22px 16px;box-shadow:0 5px 22px #00152d25}
-    .top-inner{width:min(760px,100%);margin:auto;display:flex;align-items:center;gap:13px}
-    .logo{width:48px;height:48px;border:2px solid var(--yellow);border-radius:50%;display:grid;place-items:center;color:var(--yellow);font-weight:900;flex:none}
-    h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:#d5e0ef;font-size:12px}
-    main{width:min(760px,calc(100% - 28px));margin:34px auto}
-    .card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(20px,4vw,32px);box-shadow:0 14px 40px #06295712}
-    .intro{color:var(--muted);font-size:14px;margin:0 0 22px}
-    label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
-    input,textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:12px 13px;font:15px Arial,"Tahoma",sans-serif;outline-color:var(--blue);background:#fff}
-    textarea{min-height:135px;resize:vertical}
-    .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
-    .notice{background:#fff8df;border:1px solid #f4e6a9;color:#6d5200;border-radius:10px;padding:12px 14px;font-size:12px;margin:18px 0}
-    button{border:0;border-radius:10px;padding:13px 20px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer;width:100%;margin-top:20px}
-    button:hover{background:var(--blue)}button:disabled{opacity:.6;cursor:wait}
-    .result{display:none;margin-top:18px;padding:14px;border-radius:10px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-    .result.ok{display:block;background:#eaf8ef;color:#14532d;border:1px solid #b8e3c5}
-    .result.err{display:block;background:#fff0f0;color:#991b1b;border:1px solid #f3c3c3}
-    footer{text-align:center;color:#718096;font-size:11px;padding:14px}
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+    :root{--bg:#071426;--panel:#0d2038;--line:#1d3b59;--cyan:#28d7f2;--ink:#eef7ff;--muted:#9bb1c8;--green:#39d6a0}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -10%,#123b65 0,transparent 42%),var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.8}
+    .top{border-bottom:1px solid #254765;background:linear-gradient(115deg,#07182cdd,#0b2a49ee);padding:26px 20px;position:relative;overflow:hidden}.top-inner{width:min(1120px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:1}
+    .brand{display:flex;align-items:center;gap:15px}.logo{width:58px;height:58px;border:1px solid #41e4fa;border-radius:18px;display:grid;place-items:center;color:#071426;background:linear-gradient(145deg,#48e5f5,#2684da);font-weight:900;font-size:19px;box-shadow:0 0 28px #28d7f244}
+    h1{font-size:clamp(19px,3vw,27px);margin:0;font-weight:900}.top p{margin:2px 0 0;color:#a9c4dc;font-size:12px}.top-tag{border:1px solid #2b5978;background:#0c2a43b8;color:#8eeeff;padding:7px 13px;border-radius:999px;font-size:11px;font-weight:800}
+    main{width:min(1120px,calc(100% - 32px));margin:30px auto 55px}.welcome{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 22px}.welcome h2{margin:0;font-size:23px}.welcome p{margin:3px 0 0;color:var(--muted);font-size:13px}.live{display:flex;align-items:center;gap:8px;color:#a6c2d9;font-size:11px}.live i{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+    .overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}.metric{position:relative;overflow:hidden;padding:19px 20px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#102a46,#0b1c31);box-shadow:0 12px 30px #0002}.metric-label{color:#a6bdd2;font-size:12px;font-weight:700}.metric-value{font-size:29px;font-weight:900;line-height:1.35;margin-top:5px;color:#f5fbff}.metric-note{font-size:10px;color:#7795af;margin-top:4px}.metric-icon{position:absolute;left:17px;top:17px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#1b4964;color:var(--cyan);font-size:17px}
+    .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.card{background:linear-gradient(145deg,#10253e,#0b1c30);border:1px solid var(--line);border-radius:19px;padding:clamp(19px,3vw,27px);box-shadow:0 16px 38px #0002;min-width:0}.card h2{color:#f3f9ff!important;font-size:18px;margin:0 0 5px!important;display:flex;align-items:center;gap:9px}.card h2:before{content:"";width:4px;height:21px;border-radius:5px;background:linear-gradient(var(--cyan),#397cf6);display:inline-block}.intro{color:var(--muted);font-size:12px;margin:0 0 18px}
+    label{display:block;font-weight:700;font-size:12px;margin:14px 0 6px;color:#d6e7f5}input,textarea{width:100%;border:1px solid #294762;border-radius:11px;padding:12px 14px;font:13px 'Cairo',Tahoma,Arial,sans-serif;color:#f1f8ff;outline:none;background:#081a2d;transition:border .2s,box-shadow .2s}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #28d7f21b}input::placeholder,textarea::placeholder{color:#64809b}textarea{min-height:115px;resize:vertical}.hint{font-size:10px;color:#7994ad;margin:5px 0 0}
+    .notice{background:#3a3018;border:1px solid #6b5624;color:#f5d98b;border-radius:11px;padding:11px 13px;font-size:11px;margin:17px 0}button{border:1px solid transparent;border-radius:11px;padding:11px 17px;background:linear-gradient(110deg,#087db5,#2459c7);color:#fff;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;width:100%;margin-top:16px;box-shadow:0 7px 18px #07569a33;transition:transform .18s,filter .18s}button:hover{filter:brightness(1.13);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}
+    .result{display:none;margin-top:14px;padding:13px;border-radius:11px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.result.ok{display:block;background:#103b36;color:#9bf4d3;border:1px solid #1c705c}.result.err{display:block;background:#421f2b;color:#ffc0c9;border:1px solid #85384b}#loadVisitorStats{background:linear-gradient(110deg,#087c91,#1764ad)}#refreshPolls{background:#193e5b;box-shadow:none;border:1px solid #315674}#adminPollList>div{background:#0a1a2c;border:1px solid #24425d!important;border-radius:13px!important;padding:14px!important}#adminPollList strong{color:#e9f6ff;font-size:13px}#adminPollList p{color:#91abc1!important}
+    footer{text-align:center;color:#64809b;font-size:10px;padding:20px;border-top:1px solid #19334c}
+    @media(max-width:760px){.dashboard-grid{grid-template-columns:1fr}.overview{grid-template-columns:1fr 1fr}.overview .metric:last-child{grid-column:1/-1}.welcome{align-items:start;flex-direction:column}.top-tag{display:none}}@media(max-width:430px){main{width:calc(100% - 22px);margin-top:22px}.overview{gap:9px}.metric{padding:14px}.metric-value{font-size:24px}.metric-icon{left:10px;top:10px}.card{padding:17px}}
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="top-inner">
-      <div class="logo">UDE</div>
-      <div>
-        <h1>إدارة إشعارات مجلس التلاميذ</h1>
-        <p>الثانوية التأهيلية سيدي داود</p>
-      </div>
-    </div>
-  </header>
-
-  <main>
+  <header class="top"><div class="top-inner"><div class="brand"><div class="logo">UDE</div><div><h1>مركز القيادة والتحكم</h1><p>مجلس التلاميذ • الثانوية التأهيلية سيدي داود</p></div></div><span class="top-tag">ADMIN CONTROL CENTER · 2080</span></div></header>
+  <main>\n    <div class="welcome"><div><h2>مرحبا بك فلوحة القيادة 👋</h2><p>تدبير الموقع، التواصل مع التلاميذ وتتبع التفاعل من مكان واحد.</p></div><div class="live"><i></i> لوحة الإدارة</div></div>\n    <div class="overview"><div class="metric"><span class="metric-icon">👥</span><div class="metric-label">الزوار الفريدون</div><div class="metric-value">—</div><div class="metric-note">اضغط على تحديث الإحصائيات</div></div><div class="metric"><span class="metric-icon">◷</span><div class="metric-label">زوار اليوم</div><div class="metric-value">—</div><div class="metric-note">آخر تحديث عند الطلب</div></div><div class="metric"><span class="metric-icon">↗</span><div class="metric-label">مجموع الزيارات</div><div class="metric-value">—</div><div class="metric-note">كل الزيارات المسجلة</div></div></div>\n    <div class="dashboard-grid">
     <section class="card">
       <p class="intro">من هنا تقدر تكتب إعلان وترسلو لجميع الأجهزة اللي فعّلت إشعارات UDE.</p>
 
@@ -90,7 +74,7 @@
       <div id="adminPollList" style="margin-top:12px"></div>
     </section>
 
-  </main>
+    </div>\n  </main>
 
   <footer>UDE — إدارة الإشعارات</footer>
 
@@ -163,6 +147,10 @@
         box.textContent = 'الزوار الفريدون: ' + data.uniqueVisitors +
           '\\nالزوار اليوم: ' + data.visitorsToday +
           '\\nمجموع الزيارات: ' + data.totalVisits;
+        const values = document.querySelectorAll('.metric-value');
+        values[0].textContent = data.uniqueVisitors;
+        values[1].textContent = data.visitorsToday;
+        values[2].textContent = data.totalVisits;
       } catch (error) {
         box.className = 'result err';
         box.textContent = 'تعذر تحميل الإحصائيات: ' + error.message;
