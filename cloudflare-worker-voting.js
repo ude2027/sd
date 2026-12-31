@@ -201,6 +201,37 @@ export default {
         return response({ success: true, total: tokens.length, sent, failed });
       }
 
+      if (request.method === "POST" && url.pathname === "/visit") {
+        const body = await readJson(request);
+        const visitorId = body.visitorId;
+        if (typeof visitorId !== "string" || visitorId.length < 20 || visitorId.length > 80) {
+          return response({ error: "Invalid visitor ID" }, 400);
+        }
+        await env.DB.prepare(
+          "INSERT INTO site_visitors (visitor_id, visits, first_seen, last_seen) VALUES (?, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) ON CONFLICT(visitor_id) DO UPDATE SET visits = visits + 1, last_seen = CURRENT_TIMESTAMP"
+        ).bind(visitorId).run();
+        return response({ success: true });
+      }
+
+      if (request.method === "GET" && url.pathname === "/admin/visitor-stats") {
+        if (!isAdmin(request, env)) return response({ error: "Unauthorized" }, 401);
+        const total = await env.DB.prepare(
+          "SELECT COUNT(*) AS total FROM site_visitors"
+        ).first();
+        const today = await env.DB.prepare(
+          "SELECT COUNT(*) AS total FROM site_visitors WHERE date(last_seen) = date('now')"
+        ).first();
+        const visits = await env.DB.prepare(
+          "SELECT COALESCE(SUM(visits), 0) AS total FROM site_visitors"
+        ).first();
+        return response({
+          success: true,
+          uniqueVisitors: Number(total?.total || 0),
+          visitorsToday: Number(today?.total || 0),
+          totalVisits: Number(visits?.total || 0)
+        });
+      }
+
       if (request.method === "GET" && url.pathname === "/polls") {
         const voterId = url.searchParams.get("voterId");
         const polls = await listPolls(env, voterId);
