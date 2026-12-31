@@ -122,3 +122,22 @@ document.querySelectorAll('.whatsapp-form').forEach(form=>form.addEventListener(
  if(location.pathname.endsWith('/polls.html'))link.className='active';
  nav.appendChild(link);
 })();
+
+
+/* Count site visitors with a pseudonymous browser ID. */
+(()=> {
+  const API = 'https://5ude-notifications.ude2027.workers.dev';
+  try {
+    let visitorId = localStorage.getItem('ude_visitor_id');
+    if (!visitorId) {
+      visitorId = (crypto.randomUUID ? crypto.randomUUID() : 'ude-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+      localStorage.setItem('ude_visitor_id', visitorId);
+    }
+    fetch(API + '/visit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({visitorId}),
+      keepalive: true
+    }).catch(()=>{});
+  } catch (_) {}
+})();
