@@ -196,6 +196,33 @@
             });
             item.append(close);
           }
+          const hide = document.createElement('button');
+          hide.type = 'button';
+          hide.textContent = 'إخفاء من صفحة التلاميذ';
+          hide.style.cssText = 'margin:8px 0 0 8px;background:#475569;width:auto;padding:8px 12px';
+          hide.addEventListener('click', async () => {
+            const secret = document.getElementById('pollSecret').value;
+            if (!secret) { alert('دخل ADMIN_SECRET فخانة كلمة السر أولاً.'); return; }
+            if (!confirm('واش متأكد؟ غادي يختفي التصويت من صفحة التلاميذ، ولكن الأصوات والنتائج غادي تبقى محفوظة.')) return;
+            hide.disabled = true;
+            try {
+              const result = await fetch(pollAPI + '/poll/hide', {
+                method: 'POST',
+                headers: {'Authorization': 'Bearer ' + secret, 'Content-Type': 'application/json'},
+                body: JSON.stringify({pollId: poll.id})
+              });
+              const body = await result.json();
+              if (!result.ok || !body.success) throw new Error(body.error || 'تعذر إخفاء التصويت');
+              pollAdminResult.className = 'result ok';
+              pollAdminResult.textContent = 'تم إخفاء التصويت. الأصوات ما زالت محفوظة.';
+              await loadAdminPolls();
+            } catch (error) {
+              pollAdminResult.className = 'result err';
+              pollAdminResult.textContent = error.message;
+              hide.disabled = false;
+            }
+          });
+          item.append(hide);
           adminPollList.append(item);
         });
       } catch (error) {
