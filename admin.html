@@ -6,75 +6,74 @@
   <meta name="robots" content="noindex,nofollow">
   <title>إدارة إشعارات UDE</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
-    :root{--bg:#071426;--panel:#0d2038;--line:#1d3b59;--cyan:#28d7f2;--ink:#eef7ff;--muted:#9bb1c8;--green:#39d6a0}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -10%,#123b65 0,transparent 42%),var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.8}
-    .top{border-bottom:1px solid #254765;background:linear-gradient(115deg,#07182cdd,#0b2a49ee);padding:26px 20px;position:relative;overflow:hidden}.top-inner{width:min(1120px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:1}
-    .brand{display:flex;align-items:center;gap:15px}.logo{width:58px;height:58px;border:1px solid #41e4fa;border-radius:18px;display:grid;place-items:center;color:#071426;background:linear-gradient(145deg,#48e5f5,#2684da);font-weight:900;font-size:19px;box-shadow:0 0 28px #28d7f244}
-    h1{font-size:clamp(19px,3vw,27px);margin:0;font-weight:900}.top p{margin:2px 0 0;color:#a9c4dc;font-size:12px}.top-tag{border:1px solid #2b5978;background:#0c2a43b8;color:#8eeeff;padding:7px 13px;border-radius:999px;font-size:11px;font-weight:800}
-    main{width:min(1120px,calc(100% - 32px));margin:30px auto 55px}.welcome{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 22px}.welcome h2{margin:0;font-size:23px}.welcome p{margin:3px 0 0;color:var(--muted);font-size:13px}.live{display:flex;align-items:center;gap:8px;color:#a6c2d9;font-size:11px}.live i{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
-    .overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}.metric{position:relative;overflow:hidden;padding:19px 20px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#102a46,#0b1c31);box-shadow:0 12px 30px #0002}.metric-label{color:#a6bdd2;font-size:12px;font-weight:700}.metric-value{font-size:29px;font-weight:900;line-height:1.35;margin-top:5px;color:#f5fbff}.metric-note{font-size:10px;color:#7795af;margin-top:4px}.metric-icon{position:absolute;left:17px;top:17px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#1b4964;color:var(--cyan);font-size:17px}
-    .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.card{background:linear-gradient(145deg,#10253e,#0b1c30);border:1px solid var(--line);border-radius:19px;padding:clamp(19px,3vw,27px);box-shadow:0 16px 38px #0002;min-width:0}.card h2{color:#f3f9ff!important;font-size:18px;margin:0 0 5px!important;display:flex;align-items:center;gap:9px}.card h2:before{content:"";width:4px;height:21px;border-radius:5px;background:linear-gradient(var(--cyan),#397cf6);display:inline-block}.intro{color:var(--muted);font-size:12px;margin:0 0 18px}
-    label{display:block;font-weight:700;font-size:12px;margin:14px 0 6px;color:#d6e7f5}input,textarea{width:100%;border:1px solid #294762;border-radius:11px;padding:12px 14px;font:13px 'Cairo',Tahoma,Arial,sans-serif;color:#f1f8ff;outline:none;background:#081a2d;transition:border .2s,box-shadow .2s}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #28d7f21b}input::placeholder,textarea::placeholder{color:#64809b}textarea{min-height:115px;resize:vertical}.hint{font-size:10px;color:#7994ad;margin:5px 0 0}
-    .notice{background:#3a3018;border:1px solid #6b5624;color:#f5d98b;border-radius:11px;padding:11px 13px;font-size:11px;margin:17px 0}button{border:1px solid transparent;border-radius:11px;padding:11px 17px;background:linear-gradient(110deg,#087db5,#2459c7);color:#fff;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;width:100%;margin-top:16px;box-shadow:0 7px 18px #07569a33;transition:transform .18s,filter .18s}button:hover{filter:brightness(1.13);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}
-    .result{display:none;margin-top:14px;padding:13px;border-radius:11px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.result.ok{display:block;background:#103b36;color:#9bf4d3;border:1px solid #1c705c}.result.err{display:block;background:#421f2b;color:#ffc0c9;border:1px solid #85384b}#loadVisitorStats{background:linear-gradient(110deg,#087c91,#1764ad)}#refreshPolls{background:#193e5b;box-shadow:none;border:1px solid #315674}#adminPollList>div{background:#0a1a2c;border:1px solid #24425d!important;border-radius:13px!important;padding:14px!important}#adminPollList strong{color:#e9f6ff;font-size:13px}#adminPollList p{color:#91abc1!important}
-    footer{text-align:center;color:#64809b;font-size:10px;padding:20px;border-top:1px solid #19334c}
-    @media(max-width:760px){.dashboard-grid{grid-template-columns:1fr}.overview{grid-template-columns:1fr 1fr}.overview .metric:last-child{grid-column:1/-1}.welcome{align-items:start;flex-direction:column}.top-tag{display:none}}@media(max-width:430px){main{width:calc(100% - 22px);margin-top:22px}.overview{gap:9px}.metric{padding:14px}.metric-value{font-size:24px}.metric-icon{left:10px;top:10px}.card{padding:17px}}
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+  :root{--night:#050b18;--surface:#0b1426;--surface2:#101e34;--edge:#21334d;--cyan:#5ee7f5;--violet:#9c8cff;--white:#f4f8ff;--muted:#8fa2bd;--gold:#f5c96a}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--white);font-family:'Cairo',Tahoma,sans-serif;line-height:1.8;background:radial-gradient(ellipse at 88% 0%,#183b63 0,transparent 31%),radial-gradient(ellipse at 3% 65%,#251c50 0,transparent 29%),var(--night)}
+  .top{padding:20px 24px;border-bottom:1px solid #ffffff12;background:#071224d9;backdrop-filter:blur(18px)}.top-inner{width:min(1240px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:14px}.logo{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;color:#061321;font-size:18px;font-weight:900;background:linear-gradient(140deg,#76f1f2,#7a9dff 65%,#b69aff);box-shadow:0 8px 28px #5ee7f533}h1{font-size:clamp(18px,2.5vw,25px);margin:0;font-weight:900;letter-spacing:-.5px}.top p{margin:0;color:#9aacc5;font-size:11px}.top-tag{font-size:10px;letter-spacing:1.4px;color:#a9eefa;border:1px solid #4ad5e52b;background:#10283c;padding:7px 13px;border-radius:8px;font-weight:800}
+  main{width:min(1240px,calc(100% - 38px));margin:34px auto 60px}.hero{position:relative;overflow:hidden;padding:29px 31px;border:1px solid #ffffff16;border-radius:24px;background:linear-gradient(112deg,#142c48 0%,#192044 54%,#302052 100%);box-shadow:0 22px 70px #0003;margin-bottom:20px}.hero:after{content:'UDE';position:absolute;left:24px;top:-49px;font-size:150px;line-height:1;font-weight:900;color:#ffffff08;letter-spacing:-10px;pointer-events:none}.hero-content{position:relative;z-index:1}.eyebrow{font-size:10px;color:#8cecf5;letter-spacing:2px;font-weight:800}.hero h2{font-size:clamp(22px,3vw,34px);margin:5px 0 2px;font-weight:900}.hero p{color:#b2c1d7;font-size:12px;margin:0}.hero-bottom{display:flex;align-items:center;gap:8px;margin-top:17px;color:#b6c8dd;font-size:10px}.pulse{width:7px;height:7px;border-radius:50%;background:#58e0ad;box-shadow:0 0 13px #58e0ad}
+  .overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px}.metric{position:relative;overflow:hidden;padding:20px 21px;border:1px solid #ffffff12;border-radius:18px;background:linear-gradient(145deg,#101e34,#0b1425);box-shadow:0 13px 34px #0002}.metric:after{content:'';position:absolute;width:110px;height:110px;border:1px solid #7d9bff16;border-radius:50%;left:-45px;bottom:-65px}.metric-icon{position:absolute;left:18px;top:18px;width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#243c59;color:var(--cyan);font-size:16px}.metric-label{color:#9fb1c9;font-size:11px;font-weight:700}.metric-value{font-size:34px;font-weight:900;line-height:1.35;margin-top:7px;color:#fff;font-variant-numeric:tabular-nums}.metric-note{font-size:10px;color:#7188a5;margin-top:3px}
+  .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.card{position:relative;min-width:0;padding:24px;border:1px solid #ffffff14;border-radius:20px;background:linear-gradient(145deg,#101d31f5,#0a1425f5);box-shadow:0 18px 45px #0002}.card h2{display:flex;align-items:center;gap:11px;color:#f5f8ff!important;font-size:17px;font-weight:800;margin:0 0 4px!important}.card h2:before{content:'';width:5px;height:22px;border-radius:5px;background:linear-gradient(var(--cyan),var(--violet));box-shadow:0 0 12px #5ee7f544}.intro{font-size:11px;color:var(--muted);margin:0 0 17px}.card form{margin-top:13px}
+  label{display:block;margin:13px 0 6px;color:#c9d7e9;font-size:11px;font-weight:800}input,textarea{width:100%;border:1px solid #263b57;border-radius:10px;padding:12px 14px;background:#071224;color:#f4f8ff;font:12px 'Cairo',Tahoma,sans-serif;outline:none;transition:.2s}input:focus,textarea:focus{border-color:#5ee7f5;box-shadow:0 0 0 3px #5ee7f51a}input::placeholder,textarea::placeholder{color:#60748f}textarea{min-height:110px;resize:vertical}.hint{font-size:10px;color:#7389a5;margin:5px 0 0}
+  .notice{margin:16px 0;padding:11px 13px;border-radius:10px;background:#3b301b;border:1px solid #725b2b;color:#f3d99b;font-size:10px}button{width:100%;margin-top:15px;padding:11px 16px;border:1px solid #ffffff14;border-radius:10px;background:linear-gradient(110deg,#177d9c,#5554bd);color:#fff;font:800 11px 'Cairo',Tahoma,sans-serif;cursor:pointer;box-shadow:0 8px 22px #1b6d9b2b;transition:transform .2s,filter .2s}button:hover{transform:translateY(-2px);filter:brightness(1.15)}button:disabled{opacity:.55;cursor:wait;transform:none}.result{display:none;margin-top:13px;padding:12px;border-radius:10px;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}.result.ok{display:block;background:#10372f;color:#9df0d0;border:1px solid #216a58}.result.err{display:block;background:#3d202c;color:#ffc0cb;border:1px solid #803d52}
+  #loadVisitorStats{background:linear-gradient(110deg,#087d8b,#355ec1)}#refreshPolls{width:auto;margin:0;background:#1a304c;box-shadow:none;border:1px solid #2b4564;padding:8px 13px}#adminPollList>div{background:#091528;border:1px solid #263b57!important;border-radius:13px!important;padding:14px!important}#adminPollList strong{color:#edf7ff;font-size:12px}#adminPollList p{color:#8fa5bf!important}#adminPollList button{width:auto;padding:8px 12px;font-size:10px}
+  footer{text-align:center;color:#647a98;font-size:10px;padding:20px;border-top:1px solid #ffffff12}
+  @media(max-width:760px){main{width:calc(100% - 24px);margin-top:20px}.dashboard-grid{grid-template-columns:1fr}.overview{gap:9px}.metric{padding:15px}.metric-value{font-size:27px}.metric-icon{left:11px;top:12px}.hero{padding:22px}.hero:after{font-size:100px;top:-20px}.top-tag{display:none}}@media(max-width:420px){.overview{grid-template-columns:1fr}.metric{min-height:105px}.card{padding:17px}.brand{gap:10px}.logo{width:45px;height:45px;border-radius:14px}}
   </style>
 </head>
 <body>
   <header class="top"><div class="top-inner"><div class="brand"><div class="logo">UDE</div><div><h1>مركز القيادة والتحكم</h1><p>مجلس التلاميذ • الثانوية التأهيلية سيدي داود</p></div></div><span class="top-tag">ADMIN CONTROL CENTER · 2080</span></div></header>
-  <main>\n    <div class="welcome"><div><h2>مرحبا بك فلوحة القيادة 👋</h2><p>تدبير الموقع، التواصل مع التلاميذ وتتبع التفاعل من مكان واحد.</p></div><div class="live"><i></i> لوحة الإدارة</div></div>\n    <div class="overview"><div class="metric"><span class="metric-icon">👥</span><div class="metric-label">الزوار الفريدون</div><div class="metric-value">—</div><div class="metric-note">اضغط على تحديث الإحصائيات</div></div><div class="metric"><span class="metric-icon">◷</span><div class="metric-label">زوار اليوم</div><div class="metric-value">—</div><div class="metric-note">آخر تحديث عند الطلب</div></div><div class="metric"><span class="metric-icon">↗</span><div class="metric-label">مجموع الزيارات</div><div class="metric-value">—</div><div class="metric-note">كل الزيارات المسجلة</div></div></div>\n    <div class="dashboard-grid">
-    <section class="card">
-      <p class="intro">من هنا تقدر تكتب إعلان وترسلو لجميع الأجهزة اللي فعّلت إشعارات UDE.</p>
-
-      <form id="sendForm">
-        <label for="secret">كلمة سر الإدارة (ADMIN_SECRET)</label>
-        <input id="secret" type="password" autocomplete="off" required placeholder="دخل كلمة سر الإدارة" />
-        <p class="hint">السر كيتستعمل غير وقت الإرسال، وما كيتحفظش فالموقع.</p>
-
-        <label for="title">عنوان الإشعار</label>
-        <input id="title" type="text" maxlength="100" required value="إعلان جديد من UDE" placeholder="مثلاً: اجتماع مجلس التلاميذ" />
-
-        <label for="message">محتوى الرسالة</label>
-        <textarea id="message" maxlength="1000" required placeholder="كتب الرسالة اللي بغيتي توصل للتلاميذ..."></textarea>
-
-        <div class="notice">تنبيه: زر الإرسال كيوصل الرسالة لجميع الأجهزة المسجلة. تأكد من العنوان والمحتوى قبل التأكيد.</div>
-        <button id="sendButton" type="submit">إرسال الإشعار للجميع</button>
-      </form>
-
-      <div id="result" class="result" role="status" aria-live="polite"></div>
+  <main>
+    <section class="hero"><div class="hero-content"><div class="eyebrow">UDE / ADMINISTRATION / 2080</div><h2>مركز القيادة والتحكم</h2><p>كل أدوات تدبير مجلس التلاميذ، منظمة فواجهة واحدة.</p><div class="hero-bottom"><span class="pulse"></span> فضاء خاص بالإدارة</div></div></section>
+    <section class="overview">
+      <div class="metric"><span class="metric-icon">◉</span><div class="metric-label">الزوار الفريدون</div><div class="metric-value">—</div><div class="metric-note">عدد المتصفحات المسجلة</div></div>
+      <div class="metric"><span class="metric-icon">◷</span><div class="metric-label">زوار اليوم</div><div class="metric-value">—</div><div class="metric-note">آخر 24 ساعة حسب تاريخ الخادم</div></div>
+      <div class="metric"><span class="metric-icon">↗</span><div class="metric-label">مجموع الزيارات</div><div class="metric-value">—</div><div class="metric-note">عدد الزيارات المسجلة</div></div>
     </section>
-
-    <section class="card" style="margin-top:20px">
-      <h2 style="color:var(--navy);margin-top:0">إحصائيات زوار الموقع 👥</h2>
-      <p class="intro">هاد الأرقام كيبانو غير فصفحة الإدارة.</p>
-      <button id="loadVisitorStats" type="button">تحديث إحصائيات الزوار</button>
-      <div id="visitorStats" class="result" role="status" aria-live="polite"></div>
-    </section>
-
-    <section class="card" style="margin-top:20px">
-      <h2 style="color:var(--navy);margin-top:0">إدارة تصويتات التلاميذ 🗳️</h2>
-      <p class="intro">أنشئ تصويتاً جديداً أو أغلق تصويتاً مفتوحاً. استعمل نفس ADMIN_SECRET.</p>
-      <form id="pollCreateForm">
-        <label for="pollSecret">كلمة سر الإدارة</label>
-        <input id="pollSecret" type="password" autocomplete="off" required placeholder="دخل ADMIN_SECRET" />
-        <label for="pollQuestion">السؤال</label>
-        <input id="pollQuestion" type="text" maxlength="200" required placeholder="مثلاً: شنو النشاط اللي بغيتي؟" />
-        <label for="pollOptions">الاختيارات (كل اختيار فسطّر بوحدو)</label>
-        <textarea id="pollOptions" required maxlength="600" placeholder="دوري كرة القدم&#10;مسابقة ثقافية"></textarea>
-        <p class="hint">خاص يكونو على الأقل جوج اختيارات، وبحد أقصى 6.</p>
-        <button id="pollCreateButton" type="submit">إنشاء التصويت</button>
-      </form>
-      <div id="pollAdminResult" class="result" role="status" aria-live="polite"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:25px">
-        <h3 style="color:var(--navy);margin:0">التصويتات الحالية</h3>
-        <button id="refreshPolls" type="button" style="width:auto;margin:0;padding:9px 14px">تحديث</button>
-      </div>
-      <div id="adminPollList" style="margin-top:12px"></div>
-    </section>
-
-    </div>\n  </main>
+    <div class="dashboard-grid">
+      <section class="card">
+        <h2>إرسال إعلان وإشعار</h2>
+        <p class="intro">تواصل مباشرة مع الأجهزة اللي فعّلت إشعارات UDE.</p>
+        <form id="sendForm">
+          <label for="secret">كلمة سر الإدارة (ADMIN_SECRET)</label>
+          <input id="secret" type="password" autocomplete="off" required placeholder="دخل كلمة سر الإدارة" />
+          <p class="hint">السر كيتستعمل غير وقت الإرسال، وما كيتحفظش فالموقع.</p>
+          <label for="title">عنوان الإشعار</label>
+          <input id="title" type="text" maxlength="100" required value="إعلان جديد من UDE" placeholder="مثلاً: اجتماع مجلس التلاميذ" />
+          <label for="message">محتوى الرسالة</label>
+          <textarea id="message" maxlength="1000" required placeholder="كتب الرسالة اللي بغيتي توصل للتلاميذ..."></textarea>
+          <div class="notice">تنبيه: الإرسال كيوصل الرسالة لجميع الأجهزة المسجلة. راجع المحتوى قبل التأكيد.</div>
+          <button id="sendButton" type="submit">إرسال الإشعار للجميع</button>
+        </form>
+        <div id="result" class="result" role="status" aria-live="polite"></div>
+      </section>
+      <section class="card">
+        <h2>إحصائيات زوار الموقع</h2>
+        <p class="intro">الأرقام خاصة بالإدارة وما كتبانش للتلاميذ.</p>
+        <button id="loadVisitorStats" type="button">↻ تحديث إحصائيات الزوار</button>
+        <div id="visitorStats" class="result" role="status" aria-live="polite"></div>
+      </section>
+      <section class="card" style="grid-column:1/-1">
+        <h2>إدارة تصويتات التلاميذ</h2>
+        <p class="intro">أنشئ تصويتاً جديداً، أغلق تصويتاً أو أخفه من صفحة التلاميذ.</p>
+        <form id="pollCreateForm">
+          <label for="pollSecret">كلمة سر الإدارة</label>
+          <input id="pollSecret" type="password" autocomplete="off" required placeholder="دخل ADMIN_SECRET" />
+          <label for="pollQuestion">السؤال</label>
+          <input id="pollQuestion" type="text" maxlength="200" required placeholder="مثلاً: شنو النشاط اللي بغيتي؟" />
+          <label for="pollOptions">الاختيارات (كل اختيار فسطّر بوحدو)</label>
+          <textarea id="pollOptions" required maxlength="600" placeholder="دوري كرة القدم&#10;مسابقة ثقافية"></textarea>
+          <p class="hint">خاص يكونو بين جوج و6 اختيارات.</p>
+          <button id="pollCreateButton" type="submit">إنشاء التصويت</button>
+        </form>
+        <div id="pollAdminResult" class="result" role="status" aria-live="polite"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:25px">
+          <h3 style="color:#eaf4ff;margin:0;font-size:14px">التصويتات الحالية</h3>
+          <button id="refreshPolls" type="button">تحديث</button>
+        </div>
+        <div id="adminPollList" style="margin-top:12px"></div>
+      </section>
+    </div>
+  </main>
 
   <footer>UDE — إدارة الإشعارات</footer>
 
